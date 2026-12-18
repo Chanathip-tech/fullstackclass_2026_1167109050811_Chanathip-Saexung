@@ -1,0 +1,376 @@
+/* ==========================================================
+   style.css — ใช้ร่วมกันทั้ง index.html และ contact.html
+   ธีม: ท้องฟ้ากลางคืนสีน้ำเงินเข้ม + ฟ้าน้ำแข็ง + เกล็ดหิมะ
+   ========================================================== */
+
+/* ---------- 1) ตัวแปรสี / ฟอนต์ (แก้ที่นี่ที่เดียว) ---------- */
+:root {
+  --bg: #070b14;
+  --surface: #0e1626;
+  --surface-2: #131d31;
+  --line: rgba(150, 195, 235, .15);
+  --line-strong: rgba(150, 205, 245, .32);
+  --text: #eaf4ff;
+  --muted: #92a5c1;
+  --ice: #8ad8ff;          /* สีเน้นหลัก ฟ้าน้ำแข็ง */
+  --ice-ink: #04202e;      /* สีตัวอักษรบนปุ่มสีเน้น */
+  --violet: #a99bff;       /* สีเน้นรอง ใช้เป็นแสงจาง ๆ */
+  --mint: #7ef0c4;         /* สถานะออนไลน์ / prompt */
+  --danger: #ff8d97;
+
+  --font-head: "Anuphan", "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --wrap: 1080px;
+}
+
+/* ---------- 2) รีเซ็ตพื้นฐาน ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.8;                 /* ภาษาไทยมีสระบน-ล่าง ต้องเว้นบรรทัดกว้างหน่อย */
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  background:
+    radial-gradient(60% 50% at 82% -6%, rgba(138, 216, 255, .13), transparent 70%),
+    radial-gradient(45% 40% at 0% 22%, rgba(169, 155, 255, .09), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 { margin: 0; font-family: var(--font-head); font-weight: 700; line-height: 1.35; }
+p { margin: 0 0 1em; max-width: 68ch; }
+a { color: var(--ice); text-underline-offset: 3px; }
+ul { margin: 0; padding: 0; list-style: none; }
+::selection { background: rgba(138, 216, 255, .3); }
+
+:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(var(--wrap), 100% - 2.5rem); margin-inline: auto; }
+
+main, .site-footer { position: relative; z-index: 1; }
+
+/* ---------- 3) แถบเมนูด้านบน (แคปซูลโปร่งแสง) ---------- */
+.site-header { position: sticky; top: 0; z-index: 20; padding: .75rem 0; pointer-events: none; }
+.site-header .wrap {
+  pointer-events: auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .5rem 1rem; flex-wrap: wrap;
+  padding: .5rem .6rem .5rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(10, 16, 29, .62);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+.brand { font-family: var(--font-mono); font-size: .92rem; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; }
+.brand span { color: var(--ice); }
+.brand::before {
+  content: ""; width: 8px; height: 8px; margin-right: .6rem; border-radius: 50%;
+  background: var(--ice); box-shadow: 0 0 12px var(--ice);
+}
+.nav { display: flex; gap: .2rem; flex-wrap: wrap; }
+.nav a {
+  color: var(--muted); text-decoration: none; font-size: .94rem;
+  padding: .3rem .85rem; border-radius: 999px;
+  transition: color .15s, background .15s;
+}
+.nav a:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
+.nav a[aria-current="page"] { color: var(--text); background: rgba(138, 216, 255, .14); }
+
+/* ---------- 4) ปุ่ม ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .75rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--ice);
+  background: var(--ice); color: var(--ice-ink);
+  font-family: var(--font-head); font-size: .98rem; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+  transition: background .15s, box-shadow .2s, transform .15s;
+}
+.btn:hover { background: #b4e6ff; box-shadow: 0 0 28px -4px rgba(138, 216, 255, .65); }
+.btn:active { transform: translateY(1px); }
+.btn--ghost { background: transparent; color: var(--text); border-color: var(--line-strong); }
+.btn--ghost:hover { background: rgba(138, 216, 255, .1); border-color: var(--ice); box-shadow: none; }
+
+/* ---------- 5) Hero ---------- */
+.hero { padding: 4.5rem 0 4.5rem; }
+.hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3.5rem; align-items: center; }
+
+.hero h1 { font-size: clamp(2.7rem, 7vw, 4.6rem); line-height: 1.25; margin-bottom: .5rem; }
+.hero .role { color: var(--ice); font-family: var(--font-head); font-weight: 500; font-size: 1.2rem; line-height: 1.6; margin-bottom: 1.1rem; }
+.hero .intro { color: var(--muted); font-size: 1.04rem; }
+.hero .actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+
+/* เทอร์มินัลสรุปข้อมูล */
+.terminal {
+  margin-top: 2.25rem; max-width: 540px;
+  background: rgba(7, 12, 22, .78);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-family: var(--font-mono); font-size: .84rem; line-height: 1.7;
+  overflow: hidden;
+}
+.terminal__bar {
+  display: flex; align-items: center; gap: .4rem;
+  padding: .6rem .95rem; border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .74rem;
+}
+.terminal__bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(150, 195, 235, .28); display: inline-block; }
+.terminal__bar span { margin-left: .5rem; }
+.terminal__body { padding: 1rem 1.1rem .5rem; overflow-x: auto; }
+.terminal__body p { margin: 0 0 .8rem; max-width: none; white-space: pre-wrap; }
+.terminal .prompt { color: var(--mint); }
+.terminal .out { display: block; padding-left: 1.2rem; color: var(--text); }
+
+/* รูปโปรไฟล์ */
+.hero-visual { position: relative; width: 100%; max-width: 440px; justify-self: end; }
+.photo {
+  position: relative; margin: 0; overflow: hidden;
+  border-radius: 28px; border: 1px solid var(--line-strong);
+  box-shadow: 0 44px 90px -40px #000, 0 0 0 9px rgba(138, 216, 255, .05);
+}
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; }
+.photo::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 36%; pointer-events: none;
+  background: linear-gradient(to top, rgba(7, 11, 20, .88), transparent);
+}
+.status-chip {
+  position: absolute; left: 1rem; bottom: 1rem; z-index: 1;
+  display: inline-flex; align-items: center; gap: .6rem;
+  margin: 0; max-width: none; padding: .4rem .95rem;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: rgba(10, 16, 29, .6);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font-size: .84rem; line-height: 1.6;
+}
+.status-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+
+/* ---------- 6) หัวข้อแต่ละส่วน: ชื่อซ้าย เนื้อหาขวา ---------- */
+section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+.section-grid { display: grid; grid-template-columns: 240px 1fr; gap: 3rem; align-items: start; }
+.section-title { font-size: clamp(1.45rem, 2.4vw, 1.85rem); position: sticky; top: 100px; }
+
+/* ---------- 7) ประวัติการศึกษา ---------- */
+.edu { border-left: 2px solid var(--ice); padding-left: 1.2rem; }
+.edu h3 { font-size: 1.25rem; }
+.edu .meta { color: var(--muted); margin: .25rem 0 0; }
+
+.course-list { margin-top: 1.75rem; display: grid; }
+.course-list li { color: var(--muted); padding: .85rem 0; border-top: 1px solid var(--line); }
+.course-list li:last-child { border-bottom: 1px solid var(--line); }
+.course-list strong { color: var(--text); font-weight: 600; }
+
+/* ---------- 8) ทักษะ ---------- */
+.skill-groups { display: grid; gap: 2.5rem; }
+.skill-group h3 { font-size: 1.1rem; margin-bottom: .9rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip {
+  display: inline-flex; align-items: center;
+  font-family: var(--font-mono); font-size: .78rem; line-height: 1.4;
+  padding: .3rem .75rem;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: rgba(255, 255, 255, .03); color: var(--text);
+}
+.labs { margin: 1.1rem 0 0; color: var(--muted); font-size: .95rem; }
+
+/* ---------- 9) โปรเจกต์ ---------- */
+.projects { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+.project {
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.4rem 1.5rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+.project:hover { border-color: var(--line-strong); box-shadow: 0 18px 40px -26px rgba(138, 216, 255, .45); }
+.project h3 { font-size: 1.08rem; margin-bottom: .5rem; }
+.project p { color: var(--muted); font-size: .95rem; margin-bottom: 1rem; }
+.project .chips { margin-top: auto; }
+.project .chip { font-size: .74rem; }
+.project--wide { grid-column: 1 / -1; }
+.project--feature {
+  padding: 1.9rem 1.8rem;
+  border-color: var(--line-strong);
+  background: linear-gradient(135deg, rgba(138, 216, 255, .1), var(--surface) 62%);
+}
+.project--feature h3 { font-size: 1.4rem; margin-bottom: .7rem; }
+.project--feature p { font-size: 1rem; margin-bottom: 0; }
+
+/* ---------- 10) ความสนใจ + ปิดท้ายหน้า ---------- */
+.interests { display: flex; gap: .6rem; flex-wrap: wrap; }
+.interests .chip { font-family: var(--font-body); font-size: .92rem; padding: .45rem 1.05rem; }
+
+.cta-section { border-top: none; padding-top: 1rem; }
+.cta-box {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; flex-wrap: wrap;
+  padding: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 24px;
+  background: linear-gradient(120deg, rgba(138, 216, 255, .1), rgba(169, 155, 255, .06) 60%, transparent);
+}
+.cta-box h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: .3rem; }
+.cta-box p { margin: 0; color: var(--muted); }
+
+.site-footer { padding: 2rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+/* ---------- 11) หน้าติดต่อ ---------- */
+.page-head { padding: 3.5rem 0 2rem; }
+.page-head h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 1.5rem 0 .5rem; }
+.page-head p { color: var(--muted); margin: 0; }
+
+.contact-layout { display: grid; gap: 1.5rem; grid-template-columns: 1.4fr .8fr; padding-bottom: 5rem; align-items: start; }
+
+.form, .side-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
+.form { padding: 2rem; }
+.side-card { padding: 1.6rem; }
+.field { margin-bottom: 1.25rem; }
+.field label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.field input, .field textarea {
+  width: 100%;
+  font: inherit; color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: .75rem .95rem;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field textarea { min-height: 160px; resize: vertical; }
+.field input:focus, .field textarea:focus {
+  outline: none; border-color: var(--ice); box-shadow: 0 0 0 3px rgba(138, 216, 255, .2);
+}
+.field.has-error input, .field.has-error textarea { border-color: var(--danger); }
+
+.error-msg { color: var(--danger); font-size: .9rem; margin: .35rem 0 0; }
+.error-msg:empty { display: none; }
+
+.form-alert {
+  background: rgba(255, 141, 151, .1);
+  border: 1px solid var(--danger); color: var(--danger);
+  border-radius: 12px; padding: .75rem 1rem; margin-bottom: 1.25rem;
+}
+.form-alert[hidden] { display: none; }
+
+.side-card h2 { font-size: 1.15rem; margin-bottom: 1rem; }
+.side-card dl { margin: 0; }
+.side-card dt { color: var(--muted); font-size: .85rem; }
+.side-card dd { margin: 0 0 1rem; word-break: break-all; }
+.side-card dd:last-child { margin-bottom: 0; }
+
+/* ==========================================================
+   12) เอฟเฟกต์ตอนเลื่อนหน้า (ทำงานเมื่อ <html> มีคลาส .js)
+   ========================================================== */
+
+/* ---- 12.1 ข้อความ: จุดหิมะร่วงลงมาประกอบเป็นตัวอักษร ---- */
+.js [data-snow]:not(.snow-done),
+.js [data-snow]:not(.snow-done) * { color: transparent !important; text-shadow: none !important; }
+[data-snow], [data-snow] * { transition: color .7s ease; }
+
+.snow-canvas { position: absolute; pointer-events: none; z-index: 2; transition: opacity .6s ease; }
+
+/* ---- 12.2 กล่อง/รูป/ชิป: โผล่ขึ้นมาเป็นจุดกลม ๆ ขยายจนเต็ม ---- */
+@property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+.js [data-dots]:not(.dots-done) {
+  --r: 0px;
+  -webkit-mask-image:
+    radial-gradient(circle, #000 var(--r), transparent calc(var(--r) + .7px)),
+    radial-gradient(circle, #000 var(--r), transparent calc(var(--r) + .7px));
+  mask-image:
+    radial-gradient(circle, #000 var(--r), transparent calc(var(--r) + .7px)),
+    radial-gradient(circle, #000 var(--r), transparent calc(var(--r) + .7px));
+  -webkit-mask-size: 12px 12px, 17px 17px;
+  mask-size: 12px 12px, 17px 17px;
+  -webkit-mask-position: 0 0, 6px 9px;
+  mask-position: 0 0, 6px 9px;
+}
+.js [data-dots].dots-in:not(.dots-done) { animation: dotgrow 1.1s cubic-bezier(.3, .6, .3, 1) var(--dd, 0s) both; }
+@keyframes dotgrow { from { --r: 0px; } to { --r: 9px; } }
+
+/* ---- 12.3 หิมะพื้นหลังจาง ๆ ---- */
+#snowfield { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* ---------- 13) Responsive ---------- */
+@media (max-width: 860px) {
+  .hero { padding: 2.5rem 0 3rem; }
+  .hero-grid, .section-grid, .contact-layout { grid-template-columns: 1fr; }
+  .hero-grid { gap: 2.5rem; }
+  .hero-visual { justify-self: start; max-width: 380px; }
+  .section-grid { gap: 1.5rem; }
+  .section-title { position: static; }
+  section { padding: 3.25rem 0; }
+  .projects { grid-template-columns: 1fr; }
+  .cta-box { padding: 1.75rem; }
+  .form { padding: 1.4rem; }
+}
+@media (max-width: 480px) {
+  .site-header .wrap { padding-left: 1rem; }
+  .nav a { padding: .3rem .6rem; font-size: .9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .project, .nav a { transition: none; }
+  .project:hover { transform: none; }
+}
+/* ---------- 14) ส่วนเสริม (เพิ่มในรอบปรับปรุง) ---------- */
+
+/* ลิงก์ข้ามไปเนื้อหา (สำหรับคีย์บอร์ด/โปรแกรมอ่านหน้าจอ) */
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 50;
+  padding: .55rem 1rem; border-radius: 10px;
+  background: var(--ice); color: var(--ice-ink); font-weight: 600; text-decoration: none;
+  transition: top .15s;
+}
+.skip-link:focus { top: .75rem; }
+
+/* ข้อความที่ยังรอให้เจ้าของเว็บกรอก */
+.todo { color: var(--muted); font-style: italic; }
+
+.footer-row { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; }
+
+/* ป้ายสถานะโปรเจกต์ */
+.project .status {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: .55rem;
+  margin-bottom: 1rem; padding: .25rem .8rem;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: rgba(126, 240, 196, .08);
+  color: var(--mint); font-size: .84rem; line-height: 1.6;
+}
+.project .status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
+
+/* การ์ดโปรเจกต์: ยกขึ้นเล็กน้อยเมื่อชี้ */
+.project:hover { transform: translateY(-2px); }
+.project { transition: border-color .2s, box-shadow .2s, transform .2s; }
+
+/* กลุ่มทักษะ: ใส่กรอบให้อ่านเป็นก้อน */
+.skill-group { padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+
+/* ข้อความสำเร็จของฟอร์ม */
+.form-success {
+  background: rgba(126, 240, 196, .1);
+  border: 1px solid var(--mint); color: var(--mint);
+  border-radius: 12px; padding: .75rem 1rem; margin-bottom: 1.25rem;
+}
+.form-success[hidden] { display: none; }
+
+/* เมนูที่ตรงกับส่วนที่กำลังดูอยู่ */
+.nav a.is-active { color: var(--text); background: rgba(138, 216, 255, .14); }
+
+/* ปุ่มกลับบนหน้าติดต่อ: ไม่ยืดเต็มความกว้าง */
+.page-head .btn { font-size: .9rem; padding: .5rem 1.1rem; }
+
+@media (max-width: 860px) {
+  .section-grid { gap: 1.25rem; }
+  .skill-group { padding: 1.2rem; }
+  .footer-row { flex-direction: column; }
+}

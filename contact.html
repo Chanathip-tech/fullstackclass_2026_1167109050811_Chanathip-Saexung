@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ติดต่อ | ชนาธิป แซ่อึ้ง</title>
+  <meta name="description" content="ส่งข้อความถึงชนาธิป แซ่อึ้ง เพื่อพูดคุยเรื่องโปรเจกต์ สหกิจศึกษา หรือโอกาสร่วมงาน">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b14'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%238ad8ff'/%3E%3C/svg%3E">
+
+  <script>
+    (function () {
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!calm && "IntersectionObserver" in window) document.documentElement.classList.add("js");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+
+  <!-- ===== แถบเมนูด้านบน ===== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">chanathip<span>@</span>profile</a>
+      <nav class="nav" aria-label="เมนูหลัก">
+        <a href="index.html">ประวัติส่วนตัว</a>
+        <a href="contact.html" aria-current="page">ติดต่อ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <a class="btn btn--ghost" href="index.html">กลับไปหน้าประวัติส่วนตัว</a>
+        <h1 data-snow>ติดต่อชนาธิป</h1>
+        <p>กรอกข้อมูลให้ครบทุกช่อง แล้วกด "ส่งข้อความ"</p>
+      </div>
+
+      <div class="contact-layout">
+
+        <!-- ===== ฟอร์มติดต่อ ===== -->
+        <!-- novalidate: ปิดการตรวจสอบของเบราว์เซอร์ เพื่อใช้ข้อความจาก JavaScript ของเราเอง -->
+        <form class="form" id="contactForm" novalidate data-dots>
+
+          <div class="form-alert" id="formAlert" role="alert" hidden>
+            กรุณากรอกข้อมูลให้ครบทุกช่องและตรวจสอบความถูกต้องก่อนส่ง
+          </div>
+
+          <div class="form-success" id="formSuccess" role="status" hidden>
+            ส่งข้อความเสร็จสิ้น ขอบคุณที่ติดต่อ
+          </div>
+
+          <div class="field">
+            <label for="name">ชื่อผู้ติดต่อ</label>
+            <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+            <p class="error-msg" id="name-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">อีเมล</label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" aria-describedby="email-error">
+            <p class="error-msg" id="email-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="subject">หัวข้อ</label>
+            <input type="text" id="subject" name="subject" aria-describedby="subject-error">
+            <p class="error-msg" id="subject-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="message">ข้อความ</label>
+            <textarea id="message" name="message" aria-describedby="message-error"></textarea>
+            <p class="error-msg" id="message-error"></p>
+          </div>
+
+          <button type="submit" class="btn">ส่งข้อความ</button>
+        </form>
+
+        <!-- ===== ช่องทางติดต่ออื่น ===== -->
+        <aside class="side-card" data-dots>
+          <h2>ช่องทางอื่น</h2>
+          <dl>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/Chanathip-tech" target="_blank" rel="noopener">github.com/Chanathip-tech</a></dd>
+            <!-- TODO: แทนที่ [ใส่อีเมลของคุณ] ด้วยอีเมลจริง -->
+            <dt>อีเมล</dt>
+            <dd class="todo">[ใส่อีเมลของคุณ]</dd>
+            <dt>พื้นที่</dt>
+            <dd>เขตดอนเมือง กรุงเทพมหานคร</dd>
+          </dl>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row"><span>© ชนาธิป แซ่อึ้ง</span></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

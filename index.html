@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ชนาธิป แซ่อึ้ง | นักศึกษาวิทยาการคอมพิวเตอร์ สนใจ Cybersecurity</title>
+  <meta name="description" content="ประวัติส่วนตัวและผลงานของชนาธิป แซ่อึ้ง นักศึกษา CS มทร.ธัญบุรี สนใจสายงาน Cybersecurity Analyst">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ชนาธิป แซ่อึ้ง | Cybersecurity Analyst in training">
+  <meta property="og:description" content="นักศึกษา CS มทร.ธัญบุรี ผู้สนใจ Cybersecurity พร้อมผลงานเกม เว็บ และงาน AI">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b14'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%238ad8ff'/%3E%3C/svg%3E">
+
+  <!-- เปิดเอฟเฟกต์ตอนเลื่อนหน้า เฉพาะเมื่อเบราว์เซอร์รองรับและผู้ใช้ไม่ได้ปิดแอนิเมชัน -->
+  <script>
+    (function () {
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!calm && "IntersectionObserver" in window) document.documentElement.classList.add("js");
+    })();
+  </script>
+
+  <!-- ฟอนต์จาก Google Fonts (ถ้าโหลดไม่ได้จะใช้ฟอนต์สำรองในระบบ) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+
+  <!-- ===== แถบเมนูด้านบน ===== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">chanathip<span>@</span>profile</a>
+      <nav class="nav" aria-label="เมนูหลัก">
+        <a href="#education">การศึกษา</a>
+        <a href="#skills">ทักษะ</a>
+        <a href="#projects">ผลงาน</a>
+        <a href="contact.html">ติดต่อ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== ส่วนแนะนำตัว ===== -->
+    <div class="hero">
+      <div class="wrap hero-grid">
+
+        <div>
+          <h1 data-snow>ชนาธิป แซ่อึ้ง</h1>
+          <p class="role">นักศึกษาวิทยาการคอมพิวเตอร์ ผู้สนใจสายงาน Cybersecurity Analyst</p>
+          <p class="intro">
+            อายุ 20 ปี อาศัยอยู่ที่เขตดอนเมือง กรุงเทพมหานคร
+            ชอบฝึกทำแล็บด้านความปลอดภัยของระบบและเว็บแอปพลิเคชัน
+            และสร้างโปรเจกต์ของตัวเองตั้งแต่เกม เว็บ ไปจนถึงงานที่ใช้ AI
+            ตอนนี้กำลังเตรียมตัวฝึกสหกิจศึกษาและสอบ TOEIC
+          </p>
+
+          <div class="actions">
+            <a class="btn" href="contact.html">ส่งข้อความหาผม</a>
+            <a class="btn btn--ghost" href="https://github.com/Chanathip-tech" target="_blank" rel="noopener">GitHub: Chanathip-tech</a>
+          </div>
+
+          <div class="terminal" data-dots role="group" aria-label="สรุปข้อมูลแบบเทอร์มินัล">
+            <div class="terminal__bar"><i></i><i></i><i></i><span>kali@vbox: ~</span></div>
+            <div class="terminal__body">
+              <p><span class="prompt">$</span> whoami
+<span class="out">ชนาธิป แซ่อึ้ง</span></p>
+              <p><span class="prompt">$</span> cat education.txt
+<span class="out">Computer Science ปี 3 เทอม 2
+มทร.ธัญบุรี</span></p>
+              <p><span class="prompt">$</span> cat goals.txt
+<span class="out">Cybersecurity Analyst
+ฝึกสหกิจศึกษา
+TOEIC เป้าหมาย 600</span></p>
+              <p><span class="prompt">$</span> ls ~/tools
+<span class="out">burpsuite  dirb  nc  tcpdump  curl  dig</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- คอลัมน์ขวา: รูปโปรไฟล์ + ป้ายสถานะ -->
+        <div class="hero-visual" data-dots>
+          <figure class="photo">
+            <img src="profile.jpg" alt="ภาพถ่ายของชนาธิป แซ่อึ้ง" width="800" height="1000" fetchpriority="high">
+          </figure>
+          <p class="status-chip"><span class="dot"></span>Cybersecurity Analyst in training</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== ประวัติการศึกษา ===== -->
+    <section id="education">
+      <div class="wrap section-grid">
+        <h2 class="section-title" data-snow>ประวัติการศึกษา</h2>
+        <div>
+          <div class="edu" data-dots>
+            <h3>วิทยาการคอมพิวเตอร์ (Computer Science)</h3>
+            <p class="meta">มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (มทร.ธัญบุรี) — กำลังศึกษาชั้นปีที่ 3 เทอม 2</p>
+          </div>
+
+          <ul class="course-list">
+            <li data-dots><strong>Python Advanced: Object-Oriented Programming</strong> — Edube</li>
+            <li data-dots><strong>AWS Academy Machine Learning Foundations</strong> — SageMaker, Rekognition, Lex, Bedrock</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ทักษะทางเทคนิค ===== -->
+    <section id="skills">
+      <div class="wrap section-grid">
+        <h2 class="section-title" data-snow>ทักษะและเครื่องมือ</h2>
+        <div class="skill-groups">
+
+          <div class="skill-group" data-dots>
+            <h3>Cybersecurity และระบบ</h3>
+            <ul class="chips">
+              <li class="chip">Kali Linux (VirtualBox)</li>
+              <li class="chip">Burp Suite</li>
+              <li class="chip">dirb</li>
+              <li class="chip">nc</li>
+              <li class="chip">tcpdump</li>
+              <li class="chip">curl</li>
+              <li class="chip">dig</li>
+            </ul>
+            <p class="labs">
+              ผ่านการทำแล็บจาก TryHackMe, PortSwigger Web Security Academy
+              (Path Traversal และ Access Control), Blue Team Labs Online (BTLO)
+              และ CompTIA IT Fundamentals Skill Labs
+            </p>
+          </div>
+
+          <div class="skill-group" data-dots>
+            <h3>การพัฒนาและเครื่องมือ</h3>
+            <ul class="chips">
+              <li class="chip">Python 3.13</li>
+              <li class="chip">scikit-learn</li>
+              <li class="chip">OpenCV</li>
+              <li class="chip">MediaPipe</li>
+              <li class="chip">Pycaw</li>
+              <li class="chip">HTML/CSS/JavaScript</li>
+              <li class="chip">PHP</li>
+              <li class="chip">MySQL (XAMPP)</li>
+              <li class="chip">Flutter/Dart</li>
+              <li class="chip">Godot Engine</li>
+              <li class="chip">Three.js</li>
+              <li class="chip">Git/GitHub</li>
+              <li class="chip">Figma</li>
+              <li class="chip">VS Code</li>
+              <li class="chip">Blender</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ผลงาน / โปรเจกต์ ===== -->
+    <section id="projects">
+      <div class="wrap section-grid">
+        <h2 class="section-title" data-snow>ผลงานและโปรเจกต์</h2>
+        <div class="projects">
+
+          <!-- โปรเจกต์จบ (ไฮไลต์) -->
+          <article class="project project--wide project--feature" data-dots>
+            <span class="status"><span class="dot"></span>กำลังพัฒนา — โปรเจกต์จบแบบคู่</span>
+            <h3>Financial Statement &amp; Tax Calculator with Cybersecurity Monitoring Dashboard</h3>
+            <p>ระบบนำเข้าไฟล์ Statement เพื่อคำนวณงบการเงินและภาษี พร้อมแดชบอร์ดสำหรับมอนิเตอร์ความปลอดภัยของระบบ</p>
+          </article>
+
+          <article class="project" data-dots>
+            <h3>The Violet Hour</h3>
+            <p>เกมผจญภัยสยองขวัญแนวไทย 2D ทำระบบการเคลื่อนไหว วัฏจักรกลางวัน-กลางคืน และเสียง</p>
+            <ul class="chips"><li class="chip">Godot Engine</li></ul>
+          </article>
+
+          <article class="project" data-dots>
+            <h3>CarVerse 3D / VANTA GT 3D</h3>
+            <p>เว็บแอปฯ โชว์รูมรถยนต์ 3 มิติและอีคอมเมิร์ซ</p>
+            <ul class="chips">
+              <li class="chip">PHP</li><li class="chip">MySQL</li><li class="chip">Three.js</li>
+            </ul>
+          </article>
+
+          <article class="project" data-dots>
+            <h3>Hand-Gesture Volume Control</h3>
+            <p>แอปฯ ควบคุมระดับเสียง Windows ด้วยท่าทางมือผ่านกล้อง</p>
+            <ul class="chips">
+              <li class="chip">Python</li><li class="chip">OpenCV</li>
+              <li class="chip">MediaPipe</li><li class="chip">Pycaw</li>
+            </ul>
+          </article>
+
+          <article class="project" data-dots>
+            <h3>CarScan AI</h3>
+            <p>โครงงานวิจัยระบบรู้จำรถยนต์อัจฉริยะจากกล้องหน้ารถ</p>
+          </article>
+
+          <article class="project project--wide" data-dots>
+            <h3>ConnectX Meeting</h3>
+            <p>ออกแบบ UI บน Figma และ UML Diagrams สำหรับระบบประชุมออนไลน์</p>
+            <ul class="chips"><li class="chip">Figma</li><li class="chip">UML</li></ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ความสนใจเพิ่มเติม ===== -->
+    <section id="interests">
+      <div class="wrap section-grid">
+        <h2 class="section-title" data-snow>ความสนใจอื่นๆ</h2>
+        <ul class="interests">
+          <li class="chip">ลงทุนหุ้นสหรัฐฯ และไทย (กราฟเทคนิค/ตัวชี้วัดเศรษฐกิจ)</li>
+          <li class="chip">ภาษาญี่ปุ่นเบื้องต้น</li>
+          <li class="chip">ถ่ายภาพวิวและธรรมชาติ</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== ลิงก์ไปหน้าติดต่อ ===== -->
+    <section class="cta-section">
+      <div class="wrap">
+        <div class="cta-box" data-dots>
+          <div>
+            <h2>สนใจร่วมงานหรืออยากคุยเรื่องโปรเจกต์?</h2>
+            <p>กรอกฟอร์มสั้นๆ แล้วผมจะติดต่อกลับ</p>
+          </div>
+          <a class="btn" href="contact.html">ไปที่หน้าติดต่อ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© ชนาธิป แซ่อึ้ง</span>
+      <span>
+        GitHub: <a href="https://github.com/Chanathip-tech" target="_blank" rel="noopener">github.com/Chanathip-tech</a>
+        <!-- TODO: แทนที่ [ใส่อีเมลของคุณ] ด้วยอีเมลจริง -->
+        &nbsp;|&nbsp; อีเมล: <span class="todo">[ใส่อีเมลของคุณ]</span>
+      </span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
